@@ -1,4 +1,4 @@
-.PHONY: help buildFrontend testE2E buildWebCI runE2E
+.PHONY: help buildFrontend testE2E buildWebCI runE2E run resetData
 .DEFAULT_GOAL := help
 
 DOCKER_IMAGE_NAME="spx01/meterng"
@@ -7,6 +7,24 @@ BUILD_TIME=$(shell date '+%Y%m%d-%H%M%S')
 GOOS=linux
 
 all: buildFrontend buildBackend ## Build the final binary, include web frontend
+
+run: export METER_HOST ?= 127.0.0.1
+run: export METER_PORT ?= 8080
+run: export METER_LABEL ?= Local Development
+run: export METER_METERS ?= Water (m³), Gas (m³), Electricity (kWh)
+run: web/app/www/index.html ## Start the local development server
+	export METER_DB_PATH="$${METER_DB_PATH:-.data/meterng.db}"; \
+	mkdir -p "$$(dirname "$$METER_DB_PATH")" && go run .
+
+web/app/node_modules/.installed: web/app/package.json web/app/package-lock.json
+	npm --prefix web/app ci --no-audit
+	touch $@
+
+web/app/www/index.html: web/app/node_modules/.installed web/app/angular.json web/app/tsconfig*.json $(shell find web/app/src)
+	npm --prefix web/app run build -- --configuration production
+
+resetData: ## Delete the default local database (stop the server first)
+	rm -f .data/meterng.db .data/meterng.db-journal .data/meterng.db-wal .data/meterng.db-shm
 
 buildBackend: *.go ## Build backend (GO part)
 	go build -ldflags="-w -s -X github.com/0xERR0R/meterNG/internal/config.GitRevision=$(GITCOMMIT) -X github.com/0xERR0R/meterNG/internal/config.BuildTime=$(BUILD_TIME)" -o dist/meterNG

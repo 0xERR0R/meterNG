@@ -1,4 +1,5 @@
 .idea
+/.data/
 *.db
 *.iml
 dist/

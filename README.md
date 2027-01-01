@@ -14,6 +14,27 @@ meterNG is a small tool with web UI to record meter readings in a household and 
 - periodical mail with CSV file as backup (Mail configuration necessary, see below)
 - periodical reminder mail if X days elapsed since last reading date (Mail configuration necessary, see below)
 
+## Run locally
+
+With the prerequisites listed under [Build and test](#build-and-test), run `make run`
+from the repository root and open http://localhost:8080. The first run installs
+locked frontend dependencies and builds the UI. Restart with Ctrl+C and `make run`
+to pick up changes. Unchanged frontend builds are reused.
+
+`make run` binds to `127.0.0.1` by default (`METER_HOST`). The default label
+is `Local Development` with Water, Gas and Electricity meters.
+Scheduled backup and reminder emails are skipped unless an SMTP host is configured.
+Override settings using environment variables or Make arguments, for example:
+
+```sh
+make run METER_PORT=9090 METER_LABEL=Home METER_METERS="Water (m³), Solar (kWh)"
+```
+
+Readings persist in `.data/meterng.db`. Stop the server before running
+`make resetData` to delete this default local database. To use a different file,
+set `METER_DB_PATH`; `make run` creates its parent directory. Running the binary
+directly defaults to `/data/meterng.db` and requires a writable parent directory.
+
 ## Build and test
 
 Use Go, Node.js 24.15 or later in the 24.x line, npm and Make. Run `make all`

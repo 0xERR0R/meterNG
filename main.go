@@ -13,6 +13,7 @@ import (
 	"gorm.io/gorm"
 	"io/fs"
 	"log"
+	"net"
 	"net/http"
 )
 
@@ -20,15 +21,16 @@ func main() {
 	printBanner()
 
 	cfg := initializeConfig()
-	db := initializeDB()
+	db := initializeDB(cfg.DBPath)
 
 	repo := storage.New(db)
 	router := initializeRouter(repo, cfg)
 
 	registerCronTasks(cfg, repo)
 
-	log.Print("✓ meterNG is ready")
-	log.Fatal(http.ListenAndServe(fmt.Sprintf(":%d", cfg.Port), router))
+	addr := net.JoinHostPort(cfg.Host, fmt.Sprint(cfg.Port))
+	log.Printf("Starting meterNG on %s", addr)
+	log.Fatal(http.ListenAndServe(addr, router))
 }
 
 func initializeRouter(repo *storage.ReadingRepository, cfg config.Config) *mux.Router {
@@ -67,10 +69,10 @@ func initializeConfig() config.Config {
 	return cfg
 }
 
-func initializeDB() *gorm.DB {
-	db, err := storage.InitDB("/data/meterng.db")
+func initializeDB(path string) *gorm.DB {
+	db, err := storage.InitDB(path)
 	if err != nil {
-		log.Fatal("failed to connect database", err)
+		log.Fatalf("failed to open database %q: %v", path, err)
 	}
 	return db
 }
@@ -104,6 +106,11 @@ func embedWebApplicationFiles(router *mux.Router) {
 }
 
 func registerCronTasks(configuration config.Config, repo *storage.ReadingRepository) {
+	if configuration.Email.SmtpHost == "" {
+		log.Print("SMTP not configured; skipping scheduled emails")
+		return
+	}
+
 	taskManager := tasks.NewTaskManager()
 	sender := mail.NewSender(configuration.Email, templatesFS)
 	backupTaskCfg := configuration.Task.Backup
