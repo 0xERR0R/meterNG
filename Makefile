@@ -1,4 +1,4 @@
-.PHONY: help testE2E
+.PHONY: help testE2E buildWebCI runE2E
 .DEFAULT_GOAL := help
 
 DOCKER_IMAGE_NAME="spx01/meterng"
@@ -17,11 +17,16 @@ buildFrontend:  ## Build frontend (Angular part)
 testBackend: ## Run backend tests
 	go test -v -cover $(shell go list ./...)
 
-testE2E: ## Exercise the production UI and Go server in headless Chromium
+buildWebCI:
 	npm --prefix web/app ci --no-audit
 	npm --prefix web/app run build -- --configuration production
+
+testE2E: buildWebCI ## Exercise the production UI and Go server in headless Chromium
+	$(MAKE) runE2E
+
+runE2E: ## Run browser tests against the existing frontend build
 	npm --prefix web/app/e2e ci --no-audit
-	npm --prefix web/app/e2e run browser
+	npm --prefix web/app/e2e run browser -- $(PLAYWRIGHT_INSTALL_FLAGS)
 	go test -tags=e2e -count=1 -v -run '^TestE2E$$' .
 
 buildDockerImages: ## Build docker images

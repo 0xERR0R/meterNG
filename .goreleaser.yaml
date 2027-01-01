@@ -1,3 +1,4 @@
+version: 2
 project_name: meterng
 before:
   hooks:
@@ -25,7 +26,7 @@ builds:
 archives:
   - format_overrides:
       - goos: windows
-        format: zip
+        formats: [zip]
     name_template: >-
       {{ .ProjectName }}_v
       {{- .Version }}_
@@ -80,7 +81,7 @@ docker_manifests:
 checksum:
   name_template: 'checksums.txt'
 snapshot:
-  name_template: "{{ .Tag }}-SNAPSHOT"
+  version_template: "{{ .Tag }}-SNAPSHOT"
 changelog:
   use: github
   sort: asc

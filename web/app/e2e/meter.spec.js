@@ -7,6 +7,7 @@ test.use({
   timezoneId: 'UTC',
   viewport: { width: 390, height: 844 },
   trace: 'retain-on-failure',
+  screenshot: 'only-on-failure',
 });
 
 const history = [
