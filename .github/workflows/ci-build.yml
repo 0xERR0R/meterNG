@@ -11,7 +11,7 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
           cache-dependency-path: |
             web/app/package-lock.json
@@ -27,6 +27,12 @@ jobs:
 
       - name: Go unit tests
         run: go test -count=1 ./...
+
+      - name: Frontend lint and unit tests
+        working-directory: web/app
+        run: |
+          npm run lint
+          npm test -- --configuration ci
 
       - name: Playwright end-to-end tests
         id: e2e

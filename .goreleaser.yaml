@@ -2,7 +2,7 @@ version: 2
 project_name: meterng
 before:
   hooks:
-    - sh -c "cd web/app && npm install && ionic build --prod"
+    - make buildFrontend
     - go mod tidy
     - go generate ./...
 builds:

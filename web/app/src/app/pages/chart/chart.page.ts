@@ -1,24 +1,27 @@
-import {Component, ElementRef, OnInit, ViewChild} from '@angular/core';
-import {Chart, ChartData, ChartOptions, registerables} from 'chart.js';
+import {KeyValuePipe} from '@angular/common';
+import {ChangeDetectionStrategy, Component, OnInit} from '@angular/core';
+import {FormsModule} from '@angular/forms';
+import {IonContent, IonHeader, IonLabel, IonSegment, IonSegmentButton, IonToolbar, ViewDidEnter} from '@ionic/angular';
+import {ChartData, ChartOptions} from 'chart.js';
+import {BaseChartDirective, provideCharts, withDefaultRegisterables} from 'ng2-charts';
+import {YearsFilterComponent} from '../../components/years-filter/years-filter.component';
 import {ChartService} from '../../services/chart.service';
 import 'chartjs-adapter-moment';
 import {Meter} from "../../models/meter";
 import {MeterService} from "../../services/meter.service";
 import {ChartType} from "../../models/chartType";
-import {ViewDidEnter} from "@ionic/angular";
 import {GuiService} from "../../services/gui.service";
 
-Chart.register(...registerables)
-
 @Component({
+  imports: [BaseChartDirective, FormsModule, IonContent, IonHeader, IonLabel, IonSegment,
+    IonSegmentButton, IonToolbar, KeyValuePipe, YearsFilterComponent],
+  providers: [provideCharts(withDefaultRegisterables())],
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-chart',
   templateUrl: './chart.page.html',
   styleUrls: ['./chart.page.scss'],
 })
 export class ChartPage implements OnInit, ViewDidEnter {
-  // Importing ViewChild. We need @ViewChild decorator to get a reference to the local variable
-  // that we have added to the canvas element in the HTML template.
-  @ViewChild('baseChart') private baseChart: ElementRef;
 
 
   meters: Map<string, Meter> = new Map<string, Meter>();

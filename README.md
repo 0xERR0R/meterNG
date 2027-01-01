@@ -14,9 +14,18 @@ meterNG is a small tool with web UI to record meter readings in a household and 
 - periodical mail with CSV file as backup (Mail configuration necessary, see below)
 - periodical reminder mail if X days elapsed since last reading date (Mail configuration necessary, see below)
 
-## End-to-end tests
+## Build and test
 
-Run `make testE2E` from the repository root with Go, Node.js 22, npm and Make.
+Use Go, Node.js 24.15 or later in the 24.x line, npm and Make. Run `make all`
+to build `dist/meterNG` with the web UI embedded. The build uses the Angular
+CLI installed from `web/app/package-lock.json`.
+
+After the build, run `npm --prefix web/app run lint` and
+`npm --prefix web/app test -- --configuration ci` for frontend checks.
+
+### End-to-end tests
+
+Run `make testE2E` from the repository root.
 It installs locked dependencies, builds the production frontend and downloads
 Playwright's headless Chromium. On Linux, Chromium also needs its system libraries.
 

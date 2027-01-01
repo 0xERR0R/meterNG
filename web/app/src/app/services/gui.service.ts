@@ -1,33 +1,19 @@
-import { Injectable } from '@angular/core';
-import {LoadingController} from "@ionic/angular";
-import {from, mergeMap, Observable} from "rxjs";
-import {finalize, tap} from "rxjs/operators";
+import { computed, Injectable, signal } from '@angular/core';
+import { defer, finalize, Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class GuiService {
 
-  constructor(private loadingController: LoadingController) { }
+  private readonly pending = signal(0);
+  readonly loading = computed(() => this.pending() > 0);
 
-
-  public wrapLoading<T>(source: Observable<T>): Observable<T> {
-    let loader: any;
-
-    const obs = from(this.loadingController.create({
-      message: 'Please wait ...'
-    }));
-
-    return obs.pipe(
-      tap(loader2 => {
-        loader = loader2;
-        loader2.present();
-      }),
-      mergeMap(() => source),
-      finalize(() => {
-        loader.dismiss();
-      })
-    );
-
+  // Share one overlay so concurrent requests cannot leave the page aria-hidden.
+  wrapLoading<T>(source: Observable<T>): Observable<T> {
+    return defer(() => {
+      this.pending.update(count => count + 1);
+      return source.pipe(finalize(() => this.pending.update(count => count - 1)));
+    });
   }
 }

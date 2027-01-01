@@ -1,6 +1,5 @@
 <ion-app>
 
-  <ion-router-outlet></ion-router-outlet>
   <ion-tabs>
     <ion-tab-bar slot="bottom">
       <ion-tab-button tab="chart">
@@ -21,4 +20,5 @@
       </ion-tab-button>
     </ion-tab-bar>
   </ion-tabs>
+  <ion-loading [isOpen]="loading()" message="Please wait ..."></ion-loading>
 </ion-app>

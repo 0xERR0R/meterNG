@@ -1,8 +1,12 @@
-import {Component, EventEmitter, OnInit, Output} from '@angular/core';
+import {ChangeDetectionStrategy, Component, EventEmitter, OnInit, Output} from '@angular/core';
+import {FormsModule} from '@angular/forms';
+import {IonItem, IonSelect, IonSelectOption} from '@ionic/angular';
 import {ReadingsService} from '../../services/readings.service';
 import {GuiService} from "../../services/gui.service";
 
 @Component({
+  imports: [FormsModule, IonItem, IonSelect, IonSelectOption],
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-years-filter',
   templateUrl: './years-filter.component.html',
   styleUrls: ['./years-filter.component.scss'],

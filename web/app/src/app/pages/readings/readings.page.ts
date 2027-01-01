@@ -1,12 +1,22 @@
-import {Component, OnInit} from '@angular/core';
-import {Reading} from 'src/app/models/reading';
-import {ReadingsService} from 'src/app/services/readings.service';
-import {AlertController, ToastController, ViewDidEnter} from '@ionic/angular';
-import {MeterService} from 'src/app/services/meter.service';
-import {Meter} from 'src/app/models/meter';
+import {DatePipe, KeyValuePipe} from '@angular/common';
+import {ChangeDetectionStrategy, Component, OnInit} from '@angular/core';
+import {FormsModule} from '@angular/forms';
+import {RouterLink} from '@angular/router';
+import {AlertController, IonContent, IonFab, IonFabButton, IonHeader, IonIcon, IonItem, IonItemOption,
+  IonItemOptions, IonItemSliding, IonLabel, IonList, IonSelect, IonSelectOption, IonToolbar,
+  ToastController, ViewDidEnter} from '@ionic/angular';
+import {YearsFilterComponent} from '../../components/years-filter/years-filter.component';
+import {Reading} from '../../models/reading';
+import {ReadingsService} from '../../services/readings.service';
+import {MeterService} from '../../services/meter.service';
+import {Meter} from '../../models/meter';
 import {GuiService} from "../../services/gui.service";
 
 @Component({
+  imports: [DatePipe, FormsModule, KeyValuePipe, RouterLink, YearsFilterComponent, IonContent, IonFab,
+    IonFabButton, IonHeader, IonIcon, IonItem, IonItemOption, IonItemOptions, IonItemSliding, IonLabel,
+    IonList, IonSelect, IonSelectOption, IonToolbar],
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-readings',
   templateUrl: './readings.page.html',
   styleUrls: ['./readings.page.scss'],
