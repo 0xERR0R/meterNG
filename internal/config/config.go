@@ -33,7 +33,9 @@ type MailConfig struct {
 }
 
 type Config struct {
-	Port uint16
+	Host   string
+	Port   uint16
+	DBPath string `mapstructure:"db_path"`
 
 	Meters string
 	Label  string
@@ -54,7 +56,9 @@ func initViper() (Config, error) {
 	viper.SetConfigFile("meter.json")
 	viper.AddConfigPath(".")
 
+	viper.SetDefault("host", "")
 	viper.SetDefault("port", 8080)
+	viper.SetDefault("db_path", "/data/meterng.db")
 	viper.SetDefault("meters", "")
 	viper.SetDefault("label", "")
 	viper.SetDefault("email.recipient", "")
