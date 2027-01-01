@@ -9,7 +9,7 @@ import (
 	"github.com/0xERR0R/meterNG/internal/storage"
 	"github.com/0xERR0R/meterNG/internal/tasks"
 	"github.com/gorilla/mux"
-	"github.com/robfig/cron"
+	"github.com/robfig/cron/v3"
 	"gorm.io/gorm"
 	"io/fs"
 	"log"

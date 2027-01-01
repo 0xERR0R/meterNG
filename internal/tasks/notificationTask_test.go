@@ -21,7 +21,7 @@ func (s readingsLastDateLoaderMock) GetReadingsLastDate(meterIds []string) (time
 	return s.fakeDate, nil
 }
 
-func (m senderMock) SendMail(subject string, tmpl string, data interface{}, file mail.FileAttachment) error {
+func (m *senderMock) SendMail(subject string, tmpl string, data interface{}, file mail.FileAttachment) error {
 	args := m.Called(subject, tmpl, data, file)
 	return args.Error(0)
 }
