@@ -68,7 +68,7 @@ func initializeConfig() config.Config {
 }
 
 func initializeDB() *gorm.DB {
-	db, err := storage.InitDB()
+	db, err := storage.InitDB("/data/meterng.db")
 	if err != nil {
 		log.Fatal("failed to connect database", err)
 	}

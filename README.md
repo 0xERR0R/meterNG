@@ -14,6 +14,20 @@ meterNG is a small tool with web UI to record meter readings in a household and 
 - periodical mail with CSV file as backup (Mail configuration necessary, see below)
 - periodical reminder mail if X days elapsed since last reading date (Mail configuration necessary, see below)
 
+## End-to-end tests
+
+Run `make testE2E` from the repository root with Go, Node.js 22, npm and Make.
+It installs locked dependencies, builds the production frontend and downloads
+Playwright's headless Chromium. On Linux, Chromium also needs its system libraries.
+
+The Go test starts the application router on a random loopback port with Water
+and Electricity meters and a temporary SQLite database. Each scenario imports
+its own data. The tests exercise entry, validation, filtering, charts, deletion
+and CSV import/export at a mobile viewport. Scheduled email jobs are not started.
+
+To rerun against the last frontend build, use `go test -tags=e2e -count=1 -v .`.
+Failed browser tests leave Playwright traces in `web/app/e2e/test-results/`.
+
 ## Usage
 
 Start meterNG with following `docker-compose.yml`
@@ -50,4 +64,3 @@ services:
 volumes:
   database:
 ```
-

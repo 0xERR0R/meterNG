@@ -5,3 +5,4 @@ dist/
 web/app/dist/
 web/app/node_modules
 node_modules
+web/app/e2e/test-results/
