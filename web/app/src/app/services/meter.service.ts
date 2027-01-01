@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Observable, of } from 'rxjs';
+import { Observable } from 'rxjs';
 import { Meter } from '../models/meter';
 import {HttpClient} from "@angular/common/http";
 
@@ -7,12 +7,13 @@ import {HttpClient} from "@angular/common/http";
   providedIn: 'root'
 })
 export class MeterService {
-  meters: Meter[]
-
   constructor(private http: HttpClient) { }
 
-  // TODO cache once
   getMeters(): Observable<Meter[]> {
     return this.http.get<Meter[]>('/api/meters')
+  }
+
+  getMetersWithLatestValues(): Observable<Meter[]> {
+    return this.http.get<Meter[]>('/api/meters', { params: { latest: true } });
   }
 }

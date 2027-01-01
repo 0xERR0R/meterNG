@@ -1,3 +1,3 @@
 export class Meter{
-    constructor(public name: string,public   unit:string){}
+    constructor(public name: string, public unit: string, public latestValue?: string) {}
 }

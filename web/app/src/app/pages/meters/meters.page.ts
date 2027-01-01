@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
+import { ViewWillEnter } from '@ionic/angular';
 import { Meter } from 'src/app/models/meter';
 import { MeterService } from 'src/app/services/meter.service';
 
@@ -7,13 +8,13 @@ import { MeterService } from 'src/app/services/meter.service';
   templateUrl: './meters.page.html',
   styleUrls: ['./meters.page.scss'],
 })
-export class MetersPage implements OnInit {
+export class MetersPage implements ViewWillEnter {
   meters: Meter[] = []
 
   constructor(private meterService: MeterService) { }
 
-  ngOnInit() {
-    this.meterService.getMeters().subscribe(res => this.meters = res)
+  ionViewWillEnter() {
+    this.meterService.getMetersWithLatestValues().subscribe(res => this.meters = res);
   }
 
 }

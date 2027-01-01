@@ -47,8 +47,9 @@ type Aggregation struct {
 }
 
 type Meter struct {
-	Name string `json:"name"`
-	Unit string `json:"unit"`
+	Name        string `json:"name"`
+	Unit        string `json:"unit"`
+	LatestValue string `json:"latestValue,omitempty"`
 }
 
 func (r ReadingType) ToString() string {

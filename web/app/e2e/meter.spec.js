@@ -36,17 +36,29 @@ async function checkExport(page, expected) {
   expect(csv.trim().split(/\r?\n/).sort()).toEqual([...expected].sort());
 }
 
+async function checkMeters(page, water, electricity) {
+  await page.locator('ion-tab-button[tab=meters]').click();
+  const meters = page.locator('app-meters ion-item');
+  await expect(meters).toHaveCount(2);
+  await expect(meters.filter({ hasText: 'Water' }).locator('[slot=end]')).toHaveText(water);
+  await expect(meters.filter({ hasText: 'Electricity' }).locator('[slot=end]')).toHaveText(electricity);
+}
+
+test('meters show the latest measurement by date, including zero, or an empty state', async ({ page }) => {
+  await upload(page, [
+    'Water;2024-02-01;0;MEASURE',
+    'Water;2024-01-01;100;MEASURE',
+    'Water;2024-03-01;100;OFFSET',
+  ]);
+  await checkMeters(page, '0 m³', 'No readings yet');
+});
+
 test('configured meters, imported history and a manual reading survive reload and export', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2024-03-05T12:00:00Z'));
   await page.goto('/');
   await expect(page).toHaveURL(/\/readings$/);
-  await page.locator('ion-tab-button[tab=meters]').click();
-  const meters = page.locator('app-meters ion-item');
-  await expect(meters).toHaveCount(2);
-  await expect(meters.filter({ hasText: 'Water' })).toContainText('m³');
-  await expect(meters.filter({ hasText: 'Electricity' })).toContainText('kWh');
-
   await upload(page, history);
+  await checkMeters(page, '112.5 m³', '345 kWh');
   await page.locator('ion-tab-button[tab=readings]').click();
   const rows = page.locator('ion-item-sliding');
   await expect(rows).toHaveCount(4);
@@ -61,6 +73,9 @@ test('configured meters, imported history and a manual reading survive reload an
   await water.fill('128.75');
   await submit.click();
   await expect(page.getByText('1 reading(s) saved')).toBeVisible();
+  await expect(page).toHaveURL(/\/readings$/);
+  await checkMeters(page, '128.75 m³', '345 kWh');
+  await page.locator('ion-tab-button[tab=readings]').click();
   await expect(page).toHaveURL(/\/readings$/);
   await page.reload();
   await expect(rows).toHaveCount(5);
@@ -121,5 +136,6 @@ test('swiping and confirming deletion removes only the chosen reading', async ({
   await page.getByRole('button', { name: 'OK', exact: true }).click();
   await expect(page.getByText('reading deleted')).toBeVisible();
   await expect(row).toHaveCount(0);
+  await checkMeters(page, '112.5 m³', 'No readings yet');
   await checkExport(page, history.slice(0, 3));
 });

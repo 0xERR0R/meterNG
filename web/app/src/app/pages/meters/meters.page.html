@@ -1,11 +1,10 @@
 <ion-content>
   <ion-list>
     <ion-item *ngFor="let meter of meters">
-      <ion-label>
-        {{ meter.name }}
-      <p>{{meter.unit}}</p>
+      <ion-label>{{ meter.name }}</ion-label>
+      <ion-label slot="end">
+        {{ meter.latestValue != null ? meter.latestValue + ' ' + meter.unit : 'No readings yet' }}
       </ion-label>
-      <ion-label slot="end">4711.03</ion-label>
     </ion-item>
   </ion-list>
 </ion-content>
