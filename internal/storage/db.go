@@ -9,8 +9,8 @@ import (
 )
 
 // InitDB creates and migrates the database
-func InitDB() (*gorm.DB, error) {
-	db, err := gorm.Open(sqlite.Open("/data/meterng.db"), &gorm.Config{})
+func InitDB(path string) (*gorm.DB, error) {
+	db, err := gorm.Open(sqlite.Open(path), &gorm.Config{})
 	if err != nil {
 		return nil, err
 	}

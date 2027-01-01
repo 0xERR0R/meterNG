@@ -1,4 +1,4 @@
-.PHONY: help
+.PHONY: help testE2E
 .DEFAULT_GOAL := help
 
 DOCKER_IMAGE_NAME="spx01/meterng"
@@ -16,6 +16,13 @@ buildFrontend:  ## Build frontend (Angular part)
 
 testBackend: ## Run backend tests
 	go test -v -cover $(shell go list ./...)
+
+testE2E: ## Exercise the production UI and Go server in headless Chromium
+	npm --prefix web/app ci --no-audit
+	npm --prefix web/app run build -- --configuration production
+	npm --prefix web/app/e2e ci --no-audit
+	npm --prefix web/app/e2e run browser
+	go test -tags=e2e -count=1 -v -run '^TestE2E$$' .
 
 buildDockerImages: ## Build docker images
 	docker build --network=host --build-arg opts="GOARCH=amd64" --pull --tag ${DOCKER_IMAGE_NAME}:amd64 .
