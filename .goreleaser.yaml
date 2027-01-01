@@ -15,6 +15,8 @@ builds:
       - 6
       - 7
     binary: meterNG
+    env:
+      - CGO_ENABLED=0
     ldflags:
       - -w
       - -s
