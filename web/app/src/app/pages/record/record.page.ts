@@ -1,14 +1,18 @@
-import {Component, OnInit} from '@angular/core';
-import {FormBuilder, FormGroup, Validators} from "@angular/forms";
+import {ChangeDetectionStrategy, Component, OnInit} from '@angular/core';
+import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {MeterService} from "../../services/meter.service";
 import {Meter} from "../../models/meter";
 import {Reading, ReadingType} from "../../models/reading";
 import {ReadingsService} from "../../services/readings.service";
-import {ToastController, ViewDidEnter} from '@ionic/angular';
+import {IonButton, IonCard, IonCardContent, IonCardHeader, IonCol, IonContent, IonDatetime, IonDatetimeButton,
+  IonHeader, IonInput, IonItem, IonLabel, IonModal, IonRow, IonTitle, IonToolbar, ToastController} from '@ionic/angular';
 import {Router} from "@angular/router";
 
 
 @Component({
+  imports: [ReactiveFormsModule, IonButton, IonCard, IonCardContent, IonCardHeader, IonCol, IonContent,
+    IonDatetime, IonDatetimeButton, IonHeader, IonInput, IonItem, IonLabel, IonModal, IonRow, IonTitle, IonToolbar],
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-record',
   templateUrl: './record.page.html',
   styleUrls: ['./record.page.scss'],

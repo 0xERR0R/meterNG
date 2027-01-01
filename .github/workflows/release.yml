@@ -31,11 +31,10 @@ jobs:
       - name: Fetch all tags
         run: git fetch --force --tags
 
-      - name: Install @angular/cli
-        run: npm i -g @angular/cli
-
-      - name: Set up Ionic
-        uses: coturiv/setup-ionic@v1
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
 
       - name: Set up Go
         uses: actions/setup-go@v4

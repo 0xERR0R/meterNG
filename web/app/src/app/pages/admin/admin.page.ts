@@ -1,21 +1,23 @@
-import {Component, OnInit} from '@angular/core';
+import {ChangeDetectionStrategy, Component} from '@angular/core';
+import {FormsModule} from '@angular/forms';
 import {ReadingsService} from "../../services/readings.service";
-import {ToastController} from "@ionic/angular";
+import {IonButton, IonCard, IonCardContent, IonCardHeader, IonCardSubtitle, IonCardTitle, IonContent,
+  IonItem, IonLabel, IonList, IonListHeader, IonRadio, IonRadioGroup, ToastController} from '@ionic/angular';
 
 @Component({
+  imports: [FormsModule, IonButton, IonCard, IonCardContent, IonCardHeader, IonCardSubtitle, IonCardTitle,
+    IonContent, IonItem, IonLabel, IonList, IonListHeader, IonRadio, IonRadioGroup],
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-admin',
   templateUrl: './admin.page.html',
   styleUrls: ['./admin.page.scss'],
 })
-export class AdminPage implements OnInit {
+export class AdminPage {
 
   fileToUpload: File = null;
   selectedType: string = 'Full';
 
   constructor(private readingsService: ReadingsService, private toastController: ToastController) {
-  }
-
-  ngOnInit() {
   }
 
   handleFileInput(event) {

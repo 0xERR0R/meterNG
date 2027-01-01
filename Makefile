@@ -1,4 +1,4 @@
-.PHONY: help testE2E buildWebCI runE2E
+.PHONY: help buildFrontend testE2E buildWebCI runE2E
 .DEFAULT_GOAL := help
 
 DOCKER_IMAGE_NAME="spx01/meterng"
@@ -11,8 +11,7 @@ all: buildFrontend buildBackend ## Build the final binary, include web frontend
 buildBackend: *.go ## Build backend (GO part)
 	go build -ldflags="-w -s -X github.com/0xERR0R/meterNG/internal/config.GitRevision=$(GITCOMMIT) -X github.com/0xERR0R/meterNG/internal/config.BuildTime=$(BUILD_TIME)" -o dist/meterNG
 
-buildFrontend:  ## Build frontend (Angular part)
-	cd web/app && npm install && ionic build --prod
+buildFrontend: buildWebCI ## Build frontend (Angular part)
 
 testBackend: ## Run backend tests
 	go test -v -cover $(shell go list ./...)

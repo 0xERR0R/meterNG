@@ -7,7 +7,8 @@
 <ion-content>
 
 
-  <form  *ngIf="recordFormGroup"[formGroup]="recordFormGroup" (ngSubmit)="submitForm()" novalidate>
+  @if (recordFormGroup) {
+  <form [formGroup]="recordFormGroup" (ngSubmit)="submitForm()" novalidate>
     <ion-item>
       <ion-label>Date:</ion-label>
       <ion-datetime-button datetime="datetime"></ion-datetime-button>
@@ -24,10 +25,11 @@
         New Reading
       </ion-card-header>
       <ion-card-content>
-        <ion-item *ngFor="let meter of meters" lines="full">
-          <ion-label position="stacked">{{ meter.name}}</ion-label>
-          <ion-input formControlName="{{'meter.' +  meter.name}}" type="number"></ion-input>
-        </ion-item>
+        @for (meter of meters; track meter.name) {
+          <ion-item lines="full">
+            <ion-input [label]="meter.name" labelPlacement="stacked" [formControlName]="'meter.' + meter.name" type="number"></ion-input>
+          </ion-item>
+        }
       </ion-card-content>
     </ion-card>
 
@@ -37,4 +39,5 @@
       </ion-col>
     </ion-row>
   </form>
+  }
 </ion-content>
