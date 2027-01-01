@@ -9,6 +9,7 @@ import (
 	"log"
 	"net/http"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 )
@@ -113,7 +114,19 @@ func (h *ReadingHandler) CreateReadings(w http.ResponseWriter, r *http.Request) 
 }
 
 func (h *ReadingHandler) GetMeters(w http.ResponseWriter, r *http.Request) {
+	meters := h.meters
+	if r.URL.Query().Get("latest") == "true" {
+		values, err := h.repo.LatestMeasurements()
+		if err != nil {
+			http.Error(w, "failed to load latest measurements", http.StatusInternalServerError)
+			return
+		}
+		meters = slices.Clone(h.meters)
+		for i, meter := range meters {
+			meters[i].LatestValue = values[meter.Name]
+		}
+	}
 	w.Header().Set("Content-Type", "application/json")
-	content, _ := json.Marshal(h.meters)
+	content, _ := json.Marshal(meters)
 	w.Write(content)
 }

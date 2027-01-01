@@ -71,6 +71,25 @@ func (s *ReadingRepository) GetReadings() ([]model.Reading, error) {
 	return result, nil
 }
 
+func (s *ReadingRepository) LatestMeasurements() (map[string]string, error) {
+	var readings []model.Reading
+	err := s.db.Raw(`
+		SELECT meter_id, value FROM (
+			SELECT meter_id, value, ROW_NUMBER() OVER (
+				PARTITION BY meter_id ORDER BY date DESC, id DESC
+			) AS position
+			FROM readings WHERE type = ?
+		) WHERE position = 1`, model.MEASURE).Scan(&readings).Error
+	if err != nil {
+		return nil, err
+	}
+	values := make(map[string]string, len(readings))
+	for _, reading := range readings {
+		values[reading.MeterId] = reading.Value.String()
+	}
+	return values, nil
+}
+
 func (s *ReadingRepository) GetReadingsLastDate(meterIds []string) (time.Time, error) {
 	var max time.Time
 	db := s.db.Table("readings").Select("date").Order("date DESC").Limit(1)
